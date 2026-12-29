@@ -21,13 +21,13 @@ fun NavBarDrawable(
     clicked: (StringResInt) -> Unit,
     content: @Composable (StringResInt) -> Unit
 ) =
-    buttons.mapValues { (label, drawable) ->
+    buttons.mapValues { [label, drawable] ->
         @Composable {
             Icon(
                 painter = painterResource(drawable),
                 contentDescription = label.toString()
             )
-        } as @Composable () -> Unit
+        }
     }.let {
         NavBar(initial, it, clicked, content)
     }

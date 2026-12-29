@@ -24,7 +24,7 @@ class Go(private val context: Context) {
         Intent(context, activity).let {
             if (clear)
                 it.addFlags(FLAG_ACTIVITY_CLEAR_TASK or FLAG_ACTIVITY_NEW_TASK)
-            args.onEach { (key, value) -> it.put(key, value) }
+            args.onEach { [key, value] -> it.put(key, value) }
             context.startActivity(it)
         }
 
