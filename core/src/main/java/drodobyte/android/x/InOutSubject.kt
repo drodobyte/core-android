@@ -8,7 +8,7 @@ import io.reactivex.subjects.Subject
 
 open class InOutSubject<T : Any>(i: () -> In<T>, val o: (T) -> Unit) : Subject<T>() {
 
-    private val s = ReplaySubject.create<T>()
+    private val s = ReplaySubject.createWithSize<T>(1)
 
     init {
         i().subscribe(s)
