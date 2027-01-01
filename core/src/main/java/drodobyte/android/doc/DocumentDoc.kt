@@ -24,3 +24,9 @@ internal class LazyDir(val doc: () -> Doc) : Dir {
     override val path get() = lazy.path
     override val docs get() = lazy.docs
 }
+
+internal class LazyFile(val doc: () -> Doc) : File {
+    val lazy by lazy { doc() as File }
+    override val path get() = lazy.path
+    override val stream get() = lazy.stream
+}
